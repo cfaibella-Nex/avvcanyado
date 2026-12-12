@@ -71,6 +71,21 @@
       "cartell": null,
       "imatge": "reis-mags-2027",
       "pendent": true
+    },
+    {
+      "id": "una-cadira-mes-nadal-2026",
+      "tipus": "esdeveniment",
+      "titol": "Una cadira més · Especial Nadal",
+      "subtitol": "Tardeos veïnals",
+      "data": "2026-12-17",
+      "hora": "17.00",
+      "horaText": "a partir de les 17 h",
+      "lloc": "Seu de l'AVV, c/ Eduard Marquina, 25-27",
+      "descripcio": "Taller de manualitats nadalenques: fes el teu saquet de vesc per regalar i avets de pinya. Al racó infantil, vine a fer el teu mussol!",
+      "detall": [
+        "També hi serà l'Associació Festa Medieval Sant Jordi, que prepara la Festa Medieval 2027 (10 i 11 d'abril): vine a conèixer la seva història i les properes activitats."
+      ],
+      "cartell": "cartell-una-cadira-mes-nadal"
     }
   ]
 }
