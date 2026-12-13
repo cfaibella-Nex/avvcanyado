@@ -78,8 +78,10 @@ main > * { max-width: var(--amplada); margin-inline: auto; padding-inline: var(-
 .marca { display: flex; align-items: center; gap: 0.75rem; color: var(--granat); text-decoration: none; }
 .marca:hover { color: var(--granat-fosc); }
 .marca__logo { width: 72px; height: auto; }
-.marca__nom { font-family: var(--f-titol); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; color: var(--tinta); white-space: nowrap; }
-@media (max-width: 420px) { .marca__nom { font-size: 1.15rem; } .marca__logo { width: 58px; } .marca { gap: 0.5rem; } }
+.marca__nom { font-family: var(--f-titol); font-weight: 800; font-size: 1.12rem; line-height: 1.08; letter-spacing: -0.02em; color: var(--tinta); }
+.marca__nom > span { display: block; white-space: nowrap; }
+@media (max-width: 420px) { .marca__nom { font-size: 1rem; } .marca__logo { width: 58px; } .marca { gap: 0.5rem; } }
+@media (max-width: 360px) { .marca__nom { font-size: 0.9rem; } .marca__logo { width: 44px; } .marca { gap: 0.4rem; } .cap__dins { gap: 0.75rem; } .menu summary { padding: 0.5rem 0.75rem; } }
 
 .nav ul, .menu ul { list-style: none; margin: 0; padding: 0; }
 .nav ul { display: flex; gap: 0.1rem; }
