@@ -17,13 +17,12 @@
     {
       "id": "convivencies-nadal-2026",
       "tipus": "esdeveniment",
-      "titol": "Convivències de Nadal",
+      "titol": "Convivències de Nadal de Canyadó",
       "data": "2026-12-19",
-      "hora": null,
+      "hora": "19.00",
       "lloc": "Seu de l'AV, c/ Eduard Marquina, 25-27",
-      "descripcio": "Ens retrobem al local per celebrar les festes amb el veïnat. Aviat publicarem l'horari i el programa.",
-      "cartell": null,
-      "pendent": true,
+      "descripcio": "Celebrem les festes amb el veïnat, amb la participació de la Coral Can Mercader. I compartirem un pica-pica nadalenc!",
+      "cartell": "cartell-convivencies-nadal-2026",
       "imatge": "convivencies-nadal-700"
     },
     {
