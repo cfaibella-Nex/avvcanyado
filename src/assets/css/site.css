@@ -413,6 +413,14 @@ main > .espais { max-width: none; padding-inline: 0; }
 .noticia__mitja::before { content: 'Publicat a'; display: block; font-family: var(--f-text, inherit); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; margin-bottom: 0.3rem; }
 .noticia__mitja { font-family: var(--f-titol); font-weight: 800; font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.05; letter-spacing: -0.02em; color: #fff; }
 .noticia--premsa .noticia__cos { flex: 1; }
+.noticia__media--premsa.amb-imatge { position: relative; aspect-ratio: 1 / 1; padding: 0; background: #fff; border-bottom: 1px solid var(--filet); }
+.noticia__media--premsa.amb-imatge img { position: absolute; inset: 0; object-position: 50% 0; transition: transform 400ms ease-out; transform-origin: 50% 0; }
+.noticia__media--premsa.amb-imatge .noticia__mitja { position: absolute; z-index: 1; left: 0.9rem; bottom: 0.9rem; font-size: 0.95rem; letter-spacing: 0; padding: 0.35rem 0.75rem; border-radius: 99px; background: var(--granat-fosc); box-shadow: 0 6px 16px -6px rgba(31, 20, 16, 0.6); }
+.noticia__media--premsa.amb-imatge .noticia__mitja::before { display: inline; content: 'Publicat a '; font-size: inherit; letter-spacing: 0; text-transform: none; font-weight: 600; margin: 0; }
+.noticia__enllac:hover .noticia__media--premsa.amb-imatge img { transform: scale(1.03); }
+/* La captura ja mostra el titular: al cos només el deixem per a lectors de pantalla */
+.noticia--premsa:has(.amb-imatge) .noticia__titol { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .noticia__enllac:hover .noticia__media--premsa.amb-imatge img { transform: none; } }
 .noticia__cta { margin-top: auto; padding-top: 0.6rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; color: var(--granat); }
 .noticia__cta svg { flex: none; transition: transform 200ms ease-out; }
 .noticia__enllac:hover .noticia__cta svg { transform: translate(2px, -2px); }

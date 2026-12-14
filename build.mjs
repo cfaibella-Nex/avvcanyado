@@ -137,7 +137,7 @@ function targetaPremsa(n) {
   const mitja = n.mitja || new URL(n.enllac).hostname.replace(/^www\./, '');
   return `<li class="noticia noticia--premsa">
     <a class="noticia__enllac" href="${esc(n.enllac)}" target="_blank" rel="noopener">
-      <span class="noticia__media noticia__media--premsa" aria-hidden="true"><span class="noticia__mitja">${esc(mitja)}</span></span>
+      <span class="noticia__media noticia__media--premsa${n.imatge ? ' amb-imatge' : ''}" aria-hidden="true">${n.imatge ? `<img src="/assets/img/${n.imatge}.webp" alt="" loading="lazy">` : ''}<span class="noticia__mitja">${esc(mitja)}</span></span>
       <span class="noticia__cos">
         <span class="noticia__meta"><span class="noticia__tipus">${esc(TIPUS_NOTICIA[n.tipus] || 'Premsa')}</span><time datetime="${n.data}">${esc(dataNoticia(n.data))}</time>${n.autor ? `<span>${esc(n.autor)}</span>` : ''}</span>
         <span class="noticia__titol">${esc(n.titol)}</span>
