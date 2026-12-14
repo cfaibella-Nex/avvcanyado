@@ -26,16 +26,34 @@
       "imatge": "convivencies-nadal-700"
     },
     {
-      "id": "fira-nadal-2026",
+      "id": "cercavila-pare-noel-2026",
       "tipus": "esdeveniment",
-      "titol": "Fira de Nadal",
+      "titol": "Cercavila de Pare Noel a Canyadó",
+      "subtitol": "Gran Festa de Nadal",
       "data": "2026-12-20",
-      "hora": null,
-      "lloc": "La Baixadeta",
-      "descripcio": "La fira de Nadal del barri, a La Baixadeta. Aviat publicarem l'horari i les parades.",
-      "cartell": null,
-      "imatge": "fira-nadal-700",
-      "pendent": true
+      "hora": "10.00",
+      "horaFi": "14.00",
+      "lloc": "Sortida: plaça Lola Anglada (davant de la Biblioteca)",
+      "descripcio": "Pare Noel recorre Canyadó! Acompanya'ns en una cercavila nadalenca pels carrers del barri, amb els Bufons del Foc obrint el recorregut. Vine disfressat d'elf o elfa!",
+      "detall": [
+        "Recorregut: Eduard Marquina → Jaume Ribó → carrer del Drac → Pompeu Fabra → la Baixadeta.",
+        "Pare Noel t'espera: vine a conèixer-lo, dona-li la teva carta i explica-li quin regal t'agradaria rebre aquest Nadal."
+      ],
+      "programa": [
+        {
+          "hora": "10.00",
+          "text": "Cercavila de Pare Noel des de la plaça Lola Anglada"
+        },
+        {
+          "hora": "11.00",
+          "text": "Xocolatada"
+        },
+        {
+          "hora": "11.30",
+          "text": "Tallers i màgia nadalenca fins a les 14 h: bola de neu, figures per a l'arbre, dibuixos nadalencs i molt més"
+        }
+      ],
+      "cartell": "cartell-cercavila-pare-noel-2026"
     },
     {
       "id": "canyaween-2026",
