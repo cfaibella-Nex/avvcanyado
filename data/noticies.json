@@ -1,4 +1,24 @@
 {
-  "_info": "Notícies i blog de l'AVV (es veuen a /publicacions i cada una a /noticies/<slug>). Camps: slug (minúscules i guions, únic), titol, data (AAAA-MM-DD), tipus ('noticia' | 'blog' | 'cronica' | 'avis'), resum (1-2 frases), text (paràgrafs separats per una línia en blanc; admet **negreta**, *cursiva*, [enllaç](https://...) i '## Subtítol'), imatge (nom a src/assets/img, opcional), alt (descripció de la imatge), autor (opcional), esborrany (true = no es publica).",
-  "noticies": []
+  "_info": "Notícies i blog de l'AVV (es veuen a /publicacions i cada una a /noticies/<slug>). Camps: slug (minúscules i guions, únic), titol, data (AAAA-MM-DD), tipus ('noticia' | 'blog' | 'cronica' | 'avis'), resum (1-2 frases), text (paràgrafs separats per una línia en blanc; admet **negreta**, *cursiva*, [enllaç](https://...) i '## Subtítol'), imatge (nom a src/assets/img, opcional), alt (descripció de la imatge), autor (opcional), esborrany (true = no es publica). Premsa externa: afegeix 'enllac' (URL de l'article) i 'mitja' (nom del mitjà); la targeta obre l'article original en una pestanya nova i no es genera pàgina pròpia. Tipus 'premsa' o 'opinio'.",
+  "noticies": [
+    {
+      "slug": "premsa-cessio-casal-gent-gran",
+      "tipus": "premsa",
+      "data": "2026-12-01",
+      "titol": "L'AVV de Canyadó demana formalment a l'Ajuntament la cessió de l'antic Casal de la Gent Gran com a nova seu",
+      "resum": "L'associació sol·licita l'ús temporal del local del carrer de Jaume Ribó, 15, per tenir una seu sense barreres arquitectòniques.",
+      "mitja": "L'Independent de Badalona",
+      "enllac": "https://www.independentbadalona.cat/2026/12/01/lavv-de-canyado-demana-formalment-a-lajuntament-la-cessio-de-lantic-casal-de-la-gent-gran-com-a-nova-seu/"
+    },
+    {
+      "slug": "opinio-volem-el-b29",
+      "tipus": "opinio",
+      "data": "2026-12-10",
+      "titol": "Volem el B29",
+      "resum": "Article d'opinió sobre el nou recorregut del bus B29 i la proposta de les associacions veïnals de Casagemes i Canyadó.",
+      "autor": "Pedro Jesús Fernández",
+      "mitja": "Línia Nord",
+      "enllac": "https://liniaxarxa.cat/linianord-barcelonesnord/opinio/volem-el-b29-pedro-jesus-fernandez/"
+    }
+  ]
 }

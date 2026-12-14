@@ -128,15 +128,32 @@ function textRic(s) {
     return /^#{2,3} /.test(p.trim()) ? `<h2>${h.replace(/^#{2,3} /, '')}</h2>` : `<p>${h}</p>`;
   }).join('\n');
 }
-const TIPUS_NOTICIA = { noticia: 'Notícia', blog: 'Blog', cronica: 'Crònica', avis: 'Avís' };
+const TIPUS_NOTICIA = { noticia: 'Notícia', blog: 'Blog', cronica: 'Crònica', avis: 'Avís', premsa: 'Premsa', opinio: 'Opinió' };
 const dataNoticia = (s) => new Intl.DateTimeFormat('ca-ES', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(s + 'T12:00:00Z'));
+
+// Premsa externa: la targeta sencera obre l'article original (pestanya nova).
+function targetaPremsa(n) {
+  if (!/^https:\/\//.test(n.enllac)) throw new Error(`Enllaç no vàlid a noticies.json: ${n.slug}`);
+  const mitja = n.mitja || new URL(n.enllac).hostname.replace(/^www\./, '');
+  return `<li class="noticia noticia--premsa">
+    <a class="noticia__enllac" href="${esc(n.enllac)}" target="_blank" rel="noopener">
+      <span class="noticia__media noticia__media--premsa" aria-hidden="true"><span class="noticia__mitja">${esc(mitja)}</span></span>
+      <span class="noticia__cos">
+        <span class="noticia__meta"><span class="noticia__tipus">${esc(TIPUS_NOTICIA[n.tipus] || 'Premsa')}</span><time datetime="${n.data}">${esc(dataNoticia(n.data))}</time>${n.autor ? `<span>${esc(n.autor)}</span>` : ''}</span>
+        <span class="noticia__titol">${esc(n.titol)}</span>
+        ${n.resum ? `<span class="noticia__resum">${esc(n.resum)}</span>` : ''}
+        <span class="noticia__cta">Llegeix l'article <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="visualment-amagat">(s'obre en una pestanya nova)</span></span>
+      </span>
+    </a>
+  </li>`;
+}
 
 function noticiesHTML(max = 99) {
   const llista = llistaNoticies.slice(0, max);
   if (!llista.length) {
     return `<div class="buit"><p class="buit__titol">Aviat hi publicarem notícies</p><p>Aquí trobaràs les novetats del barri, cròniques de les activitats i articles de l'associació.</p></div>`;
   }
-  return `<ul class="noticies">${llista.map((n) => `<li class="noticia">
+  return `<ul class="noticies">${llista.map((n) => n.enllac ? targetaPremsa(n) : `<li class="noticia">
     <a class="noticia__enllac" href="/noticies/${n.slug}">
       <span class="noticia__media">${n.imatge ? `<img src="/assets/img/${n.imatge}.webp" alt="" loading="lazy">` : '<span class="noticia__buida" aria-hidden="true"></span>'}</span>
       <span class="noticia__cos">
@@ -275,7 +292,7 @@ const pagines = readdirSync(join(SRC, 'pages')).filter((f) => f.endsWith('.html'
 for (const p of pagines) writeFileSync(join(OUT, p), render(join(SRC, 'pages', p)));
 
 mkdirSync(join(OUT, 'noticies'), { recursive: true });
-for (const n of llistaNoticies) {
+for (const n of llistaNoticies.filter((x) => !x.enllac)) {
   if (!/^[a-z0-9-]+$/.test(n.slug)) throw new Error(`Slug no vàlid a noticies.json: ${n.slug}`);
   writeFileSync(join(OUT, 'noticies', `${n.slug}.html`), render(`noticia ${n.slug}`, paginaNoticia(n)));
 }

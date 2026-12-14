@@ -408,6 +408,15 @@ main > .espais { max-width: none; padding-inline: 0; }
 .noticia__titol { font-family: var(--f-titol); font-weight: 700; font-size: 1.4rem; line-height: 1.15; }
 .noticia__enllac:hover .noticia__titol { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
 .noticia__resum { font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Premsa externa: la capçalera mostra el mitjà i el peu fa de CTA */
+.noticia__media--premsa { aspect-ratio: auto; min-height: 7.5rem; display: flex; align-items: flex-end; padding: 1.1rem 1.35rem; background: radial-gradient(circle at 85% 15%, rgba(226, 162, 59, 0.4), transparent 55%), linear-gradient(135deg, var(--granat), var(--granat-fosc)); }
+.noticia__mitja::before { content: 'Publicat a'; display: block; font-family: var(--f-text, inherit); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; margin-bottom: 0.3rem; }
+.noticia__mitja { font-family: var(--f-titol); font-weight: 800; font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.05; letter-spacing: -0.02em; color: #fff; }
+.noticia--premsa .noticia__cos { flex: 1; }
+.noticia__cta { margin-top: auto; padding-top: 0.6rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; color: var(--granat); }
+.noticia__cta svg { flex: none; transition: transform 200ms ease-out; }
+.noticia__enllac:hover .noticia__cta svg { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) { .noticia__enllac:hover .noticia__cta svg { transform: none; } }
 .article { max-width: 46rem; padding-block: clamp(2rem, 5vw, 3.5rem) var(--espai); }
 .article__torna { margin-bottom: 1.5rem; font-weight: 700; }
 .article__torna a::before { content: '‹ '; }
