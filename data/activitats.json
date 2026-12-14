@@ -1,5 +1,5 @@
 {
-  "_info": "Agenda de l'AVV Canyadó. Cada activitat és un objecte. 'tipus': 'esdeveniment' (té data) o 'periodica' (té regla). Les dates en format AAAA-MM-DD. Les passades es mostren soles a 'Activitats anteriors'.",
+  "_info": "Agenda de l'AV Canyadó. Cada activitat és un objecte. 'tipus': 'esdeveniment' (té data) o 'periodica' (té regla). Les dates en format AAAA-MM-DD. Les passades es mostren soles a 'Activitats anteriors'.",
   "activitats": [
     {
       "id": "una-cadira-mes",
@@ -8,7 +8,7 @@
       "subtitol": "Tardeos veïnals",
       "hora": "17.00",
       "horaFi": null,
-      "lloc": "Seu de l'AVV, c/ Eduard Marquina, 25-27",
+      "lloc": "Seu de l'AV, c/ Eduard Marquina, 25-27",
       "descripcio": "Tardeo veïnal amb berenar de cortesia, jocs de taula, racó infantil, xerrades i tallers. El 19 vam escoltar les propostes del veïnat sobre els tallers, cursos i xerrades que fan falta al barri, i al Racó NexSocial vam explicar què és l'Acompanyament Sociovital.",
       "cartell": "cartell-una-cadira-mes",
       "horaText": "a partir de les 17 h",
@@ -20,7 +20,7 @@
       "titol": "Convivències de Nadal",
       "data": "2026-12-19",
       "hora": null,
-      "lloc": "Seu de l'AVV, c/ Eduard Marquina, 25-27",
+      "lloc": "Seu de l'AV, c/ Eduard Marquina, 25-27",
       "descripcio": "Ens retrobem al local per celebrar les festes amb el veïnat. Aviat publicarem l'horari i el programa.",
       "cartell": null,
       "pendent": true,
@@ -80,7 +80,7 @@
       "data": "2026-12-17",
       "hora": "17.00",
       "horaText": "a partir de les 17 h",
-      "lloc": "Seu de l'AVV, c/ Eduard Marquina, 25-27",
+      "lloc": "Seu de l'AV, c/ Eduard Marquina, 25-27",
       "descripcio": "Taller de manualitats nadalenques: fes el teu saquet de vesc per regalar i avets de pinya. Al racó infantil, vine a fer el teu mussol!",
       "detall": [
         "També hi serà l'Associació Festa Medieval Sant Jordi, que prepara la Festa Medieval 2027 (10 i 11 d'abril): vine a conèixer la seva història i les properes activitats."
@@ -94,8 +94,8 @@
       "subtitol": "Nadal 2026",
       "data": "2026-12-09",
       "hora": null,
-      "lloc": "Seu de l'AVV, c/ Eduard Marquina, 25-27",
-      "descripcio": "Hem obert el pessebre de l'AVV: un gran pessebre il·luminat, amb cel estrellat, muntanyes de suro i tots els detalls. Durant les festes podeu passar per la seu de l'associació a veure'l.",
+      "lloc": "Seu de l'AV, c/ Eduard Marquina, 25-27",
+      "descripcio": "Hem obert el pessebre de l'AV: un gran pessebre il·luminat, amb cel estrellat, muntanyes de suro i tots els detalls. Durant les festes podeu passar per la seu de l'associació a veure'l.",
       "imatge": "pessebre-2026",
       "horaText": "Visitable a la seu durant les festes"
     }

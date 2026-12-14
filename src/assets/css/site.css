@@ -1,4 +1,4 @@
-/* AVV Canyadó · full d'estil
+/* AV Canyadó · full d'estil
    Marca unificada amb els documents oficials: granat sobre crema.
    L'element propi és el «marc» inclinat del logo (dos rectangles
    girats), que només apareix a les fotos destacades. */
@@ -1071,7 +1071,7 @@ main > .soci-banda { max-width: none; padding-inline: 0; }
 .entitat p { margin: 0 0 0.4rem; color: var(--gris); }
 .entitat a { font-weight: 700; }
 
-/* ── Cinta de logos en moviment, entre Properes i el banner de l'AVV ── */
+/* ── Cinta de logos en moviment, entre Properes i el banner de l'AV ── */
 main > .cinta-logos { max-width: none; padding-inline: 0; }
 .cinta-logos { position: relative; height: clamp(9rem, 16vw, 13rem); overflow: hidden; background: var(--crema); }
 .cinta-logos span { position: absolute; left: -10%; right: -10%; height: clamp(4.5rem, 8vw, 6.5rem); background: url(/assets/img/logo.svg) repeat-x 0 50% / auto 100%; }

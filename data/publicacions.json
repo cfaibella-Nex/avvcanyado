@@ -1,5 +1,5 @@
 {
-  "_info": "Llibres i publicacions de l'AVV. Camps: titol, subtitol, autor, il·lustracions, any, descripcio, preu (text, p. ex. '15 €'), portada (nom de la imatge a src/assets/img, opcional), estat ('disponible' | 'exhaurit').",
+  "_info": "Llibres i publicacions de l'AV. Camps: titol, subtitol, autor, il·lustracions, any, descripcio, preu (text, p. ex. '15 €'), portada (nom de la imatge a src/assets/img, opcional), estat ('disponible' | 'exhaurit').",
   "publicacions": [
     {
       "titol": "Canyadó, la Porta de Llevant",

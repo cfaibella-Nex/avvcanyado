@@ -20,7 +20,7 @@ const activitats = JSON.parse(llegeix('data/activitats.json'));
 const tallers = JSON.parse(llegeix('data/tallers.json'));
 const espais = JSON.parse(llegeix('data/espais.json'));
 const publicacions = JSON.parse(llegeix('data/publicacions.json'));
-const WEB3FORMS_KEY = '0b52e0b1-1921-4731-8d3a-b38aae56d7cc'; // Web3Forms · formulari «AVV Canyadó» → avvcanyado@gmail.com (clau pública)
+const WEB3FORMS_KEY = '0b52e0b1-1921-4731-8d3a-b38aae56d7cc'; // Web3Forms · formulari «AV Canyadó» → avvcanyado@gmail.com (clau pública)
 const noticies = JSON.parse(llegeix('data/noticies.json'));
 const llistaNoticies = noticies.noticies.filter((n) => !n.esborrany).sort((a, b) => b.data.localeCompare(a.data));
 const hoy = avui();
@@ -207,7 +207,7 @@ const espaisNavHTML = () => espais.espais.map((e) => `<a href="#${e.id}">${esc(e
 function publicacionsHTML() {
   const llista = publicacions.publicacions;
   if (!llista.length) {
-    return `<div class="buit"><p class="buit__titol">Aviat hi trobaràs els llibres de l'AVV</p><p>Estem recopilant les publicacions que ha editat l'associació al llarg dels anys. Mentrestant, pregunta per elles al local.</p></div>`;
+    return `<div class="buit"><p class="buit__titol">Aviat hi trobaràs els llibres de l'AV</p><p>Estem recopilant les publicacions que ha editat l'associació al llarg dels anys. Mentrestant, pregunta per elles al local.</p></div>`;
   }
   return `<ul class="llibres">${llista.map((l) => `<li class="llibre">
     ${l.portada ? `<a class="llibre__coberta" href="/assets/img/${l.portada}.jpg" aria-label="Portada de ${esc(l.titol)} (obre la imatge gran)"><img class="llibre__portada" src="/assets/img/${l.portada}.webp" alt="" loading="lazy"></a>` : `<span class="llibre__portada llibre__portada--buida" aria-hidden="true">${esc(l.titol)}</span>`}
@@ -221,7 +221,7 @@ function publicacionsHTML() {
         <div><dt>Edita</dt><dd>Associació Veïnal de Canyadó</dd></div>
       </dl>
       ${l.descripcio ? `<p>${esc(l.descripcio)}</p>` : ''}
-      <p class="llibre__preu">${l.estat === 'exhaurit' ? 'Exhaurit' : esc(l.preu || "Disponible al local de l'AVV")}</p>
+      <p class="llibre__preu">${l.estat === 'exhaurit' ? 'Exhaurit' : esc(l.preu || "Disponible al local de l'AV")}</p>
     </div>
   </li>`).join('')}</ul>`;
 }
@@ -245,7 +245,7 @@ function render(fitxer, text = null) {
   const meta = JSON.parse(m[1]);
   html = html.slice(m[0].length);
 
-  const titol = meta.title ? `${meta.title} | AVV Canyadó` : 'AVV Canyadó · Associació Veïnal de Canyadó, Badalona';
+  const titol = meta.title ? `${meta.title} | AV Canyadó` : 'AV Canyadó · Associació Veïnal de Canyadó, Badalona';
   const ruta = meta.path ?? `/${basename(fitxer, '.html')}`;
   const head = partial('head')
     .replaceAll('{{title}}', esc(titol))

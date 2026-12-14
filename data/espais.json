@@ -3,7 +3,7 @@
   "espais": [
     {
       "id": "local",
-      "titol": "El local de l'AVV",
+      "titol": "El local de l'AV",
       "subtitol": "La seu de l'associació",
       "adreca": "c/ Eduard Marquina, 25-27, entresol",
       "text": [
@@ -21,7 +21,7 @@
           "petita": "local-facana-700",
           "w": 1364,
           "h": 1153,
-          "alt": "Entrada del local de l'AVV, amb el rètol groc de l'A.V.V. Canyadó sota els porxos"
+          "alt": "Entrada del local de l'AV, amb el rètol groc de l'A.V.V. Canyadó sota els porxos"
         },
         {
           "img": "local-sala",
@@ -53,7 +53,7 @@
       "adreca": "c/ Eduard Marquina, 18",
       "text": [
         "El 24 de juny de 2025 es va reinaugurar la pista després d'una rehabilitació feta per Euroleague Basketball (projecte One Team), BKT i la Fundació Ricky Rubio. L'objectiu era millorar aquesta pista històrica perquè fos més adequada per jugar a bàsquet i un espai més acollidor per al barri.",
-        "És un espai privat d'ús públic, propietat de les comunitats veïnals dels blocs de Sant Jordi. L'AVV en fa el seguiment i treballa amb les persones propietàries i amb l'Ajuntament perquè es mantingui en bon estat."
+        "És un espai privat d'ús públic, propietat de les comunitats veïnals dels blocs de Sant Jordi. L'AV en fa el seguiment i treballa amb les persones propietàries i amb l'Ajuntament perquè es mantingui en bon estat."
       ],
       "normes": [
         {
@@ -113,7 +113,7 @@
       "subtitol": "Centre cívic i de cultura tradicional",
       "text": [
         "La masia que dona nom al barri està documentada des del 1492. Avui és de l'Ajuntament de Badalona i funciona com a centre cívic i de cultura tradicional. S'hi fan bona part dels tallers del curs i festes com la Castanyada.",
-        "L'AVV hi té un dret parcial d'ús. Si vols fer-hi una activitat que beneficiï el barri, vine a parlar-ne."
+        "L'AV hi té un dret parcial d'ús. Si vols fer-hi una activitat que beneficiï el barri, vine a parlar-ne."
       ],
       "enllac": {
         "text": "La història de la masia",

@@ -161,7 +161,7 @@ function ics(a, data) {
   const temps = a.hora
     ? [`DTSTART;TZID=Europe/Madrid:${dt}T${hm(a.hora)}`, `DTEND;TZID=Europe/Madrid:${dt}T${hm(a.horaFi || a.hora)}`]
     : [`DTSTART;VALUE=DATE:${dt}`];
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AVV Canyado//Agenda//CA', 'BEGIN:VEVENT',
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AV Canyado//Agenda//CA', 'BEGIN:VEVENT',
     `UID:${a.id}-${dt}@avvcanyado`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`, ...temps,
     `SUMMARY:${net(a.titol)}`, a.lloc ? `LOCATION:${net(a.lloc)}` : '', a.descripcio ? `DESCRIPTION:${net(a.descripcio)}` : '',
     'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
@@ -192,7 +192,7 @@ function fitxaHTML(a, hoy) {
       ${Array.isArray(a.programa) && a.programa.length ? `<h3>Programa</h3><ul class="fitxa__programa">${a.programa.map((x) => `<li>${x.hora ? `<b>${esc(x.hora)}</b> ` : ''}${esc(x.text || x)}</li>`).join('')}</ul>` : ''}
       <p class="fitxa__accions">
         ${!passada ? `<a class="boto" data-ics href="#">Afegeix al calendari</a>` : ''}
-        ${/AVV|Eduard Marquina/i.test(a.lloc || '') ? '<a class="enllac-fletxa" href="/contacte">Com arribar-hi <span aria-hidden="true">→</span></a>' : ''}
+        ${/\bAVV?\b|Eduard Marquina/.test(a.lloc || '') ? '<a class="enllac-fletxa" href="/contacte">Com arribar-hi <span aria-hidden="true">→</span></a>' : ''}
       </p>
     </div>
   </div>`;

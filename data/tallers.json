@@ -1,5 +1,5 @@
 {
-  "_info": "Tallers organitzats per l'AVV Canyadó, curs 2026-27. Font: full 'Tallers AVV' (revisat el 19-10-2026). 'dies': 1 = dilluns ... 5 = divendres.",
+  "_info": "Tallers organitzats per l'AV Canyadó, curs 2026-27. Font: full 'Tallers AV' (revisat el 19-10-2026). 'dies': 1 = dilluns ... 5 = divendres.",
   "curs": "2026-27",
   "tallers": [
     {
@@ -162,7 +162,7 @@
         2
       ],
       "hora": "19–20",
-      "centre": "Local de l'AVV",
+      "centre": "Local de l'AV",
       "cat": "ball"
     },
     {
@@ -225,7 +225,7 @@
     "Can Canyadó": "Masia de Can Canyadó (CCT)",
     "Can Cabanyes": "Centre Cívic Can Cabanyes",
     "Can Pepus": "Casal de la Solidaritat Can Pepus",
-    "Local de l'AVV": "Seu de l'AVV, c/ Eduard Marquina, 25-27"
+    "Local de l'AV": "Seu de l'AV, c/ Eduard Marquina, 25-27"
   },
   "categories": {
     "calma": {

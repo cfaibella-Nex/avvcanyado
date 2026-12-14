@@ -1,4 +1,4 @@
-# Web de l'AVV Canyadó
+# Web de l'AV Canyadó
 
 Web estàtica de l'Associació Veïnal de Canyadó (Badalona). Ara es publica a
 `avvcanyado.nexsocial.org` per validar-la i, quan la Junta l'aprovi, substituirà el
@@ -13,7 +13,7 @@ HTML, CSS i JS sense dependències. Un sol script (`build.mjs`) munta les pàgin
 | `data/activitats.json` | **Agenda.** Afegeix-hi activitats noves. Les passades van soles a «Anteriors». |
 | `data/tallers.json` | Tallers setmanals del curs |
 | `data/espais.json` | **Espais** (local, pista, masia…): textos i fotos. Per afegir fotos o espais nous |
-| `data/publicacions.json` | **Llibres** de l'AVV (títol, autor, any, preu, portada) |
+| `data/publicacions.json` | **Llibres** de l'AV (títol, autor, any, preu, portada) |
 | `data/noticies.json` | **Notícies i blog**. Cada entrada genera la seva pàgina a `/noticies/<slug>` |
 | `src/pages/` | Una pàgina per fitxer, amb un bloc `<!--meta {...} -->` a dalt |
 | `src/partials/` | Capçalera, peu i `<head>` comuns |

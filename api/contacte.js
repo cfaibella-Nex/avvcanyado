@@ -1,4 +1,4 @@
-// Formulari de contacte → correu a la bústia de l'AVV via Gmail (SMTP).
+// Formulari de contacte → correu a la bústia de l'AV via Gmail (SMTP).
 // Variables d'entorn a Vercel:
 //   GMAIL_USER          compte que envia (avvcanyado@gmail.com)
 //   GMAIL_APP_PASSWORD  contrasenya d'aplicació de Google (16 caràcters)
@@ -49,7 +49,7 @@ export default async function handler(req, res) {
   try {
     const transport = nodemailer.createTransport({ service: 'gmail', auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD } });
     await transport.sendMail({
-      from: { name: 'Web AVV Canyadó', address: GMAIL_USER },
+      from: { name: 'Web AV Canyadó', address: GMAIL_USER },
       to: CONTACTE_DESTI || GMAIL_USER,
       replyTo: { name: nom, address: correu },
       subject: `[Web] ${tema} — ${nom}`,
