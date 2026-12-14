@@ -397,6 +397,21 @@ main > .espais { max-width: none; padding-inline: 0; }
 
 /* ── Notícies i blog ── */
 .noticies { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+/* Notícies en fila lliscant amb fletxes */
+.lliscador { position: relative; }
+.lliscador__controls { display: flex; justify-content: flex-end; gap: 0.6rem; margin: -3.6rem 0 1.2rem; }
+.lliscador__controls[hidden] { display: none; }
+.lliscador__boto { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--tinta); background: var(--paper); color: var(--tinta); cursor: pointer; transition: background 180ms ease-out, color 180ms ease-out, opacity 180ms ease-out, transform 180ms ease-out; }
+.lliscador__boto:hover:not(:disabled) { background: var(--tinta); color: var(--paper); }
+.lliscador__boto:active:not(:disabled) { transform: scale(0.94); }
+.lliscador__boto:disabled { opacity: 0.3; cursor: default; }
+.noticies--lliscador { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(21rem, 82%); gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0; padding: 0.5rem 0.25rem 2rem; margin: -0.5rem -0.25rem 0; scrollbar-width: none; overscroll-behavior-x: contain; }
+.noticies--lliscador::-webkit-scrollbar { display: none; }
+.noticies--lliscador > li { scroll-snap-align: start; }
+.noticies--lliscador:focus-visible { outline: 3px solid var(--granat); outline-offset: 4px; border-radius: 18px; }
+.noticies--lliscador { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); }
+.lliscador.al-final .noticies--lliscador, .lliscador:not(:has(.lliscador__controls:not([hidden]))) .noticies--lliscador { -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 640px) { .lliscador__controls { margin-top: 0; } }
 .noticia__enllac { display: flex; flex-direction: column; height: 100%; background: var(--paper); border-radius: 18px; overflow: hidden; color: var(--tinta); text-decoration: none; box-shadow: 0 1px 0 rgba(31, 42, 46, 0.06), 0 10px 30px -12px rgba(122, 59, 46, 0.28); transition: transform 220ms ease-out, box-shadow 220ms ease-out; }
 .noticia__enllac:hover { color: var(--tinta); transform: translateY(-3px); box-shadow: 0 1px 0 rgba(31, 42, 46, 0.06), 0 18px 40px -14px rgba(122, 59, 46, 0.4); }
 .noticia__media { display: block; aspect-ratio: 16 / 9; background: var(--granat-clar); overflow: hidden; }
@@ -412,7 +427,7 @@ main > .espais { max-width: none; padding-inline: 0; }
 .noticia__media--premsa { aspect-ratio: auto; min-height: 7.5rem; display: flex; align-items: flex-end; padding: 1.1rem 1.35rem; background: radial-gradient(circle at 85% 15%, rgba(226, 162, 59, 0.4), transparent 55%), linear-gradient(135deg, var(--granat), var(--granat-fosc)); }
 .noticia__mitja::before { content: 'Publicat a'; display: block; font-family: var(--f-text, inherit); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; margin-bottom: 0.3rem; }
 .noticia__mitja { font-family: var(--f-titol); font-weight: 800; font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.05; letter-spacing: -0.02em; color: #fff; }
-.noticia--premsa .noticia__cos { flex: 1; }
+.noticia__cos { flex: 1; }
 .noticia__media--premsa.amb-imatge { position: relative; aspect-ratio: 1 / 1; padding: 0; background: #fff; border-bottom: 1px solid var(--filet); }
 .noticia__media--premsa.amb-imatge img { position: absolute; inset: 0; object-position: 50% 0; transition: transform 400ms ease-out; transform-origin: 50% 0; }
 .noticia__media--premsa.amb-imatge .noticia__mitja { position: absolute; z-index: 1; left: 0.9rem; bottom: 0.9rem; font-size: 0.95rem; letter-spacing: 0; padding: 0.35rem 0.75rem; border-radius: 99px; background: var(--granat-fosc); box-shadow: 0 6px 16px -6px rgba(31, 20, 16, 0.6); }

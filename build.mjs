@@ -153,16 +153,24 @@ function noticiesHTML(max = 99) {
   if (!llista.length) {
     return `<div class="buit"><p class="buit__titol">Aviat hi publicarem notícies</p><p>Aquí trobaràs les novetats del barri, cròniques de les activitats i articles de l'associació.</p></div>`;
   }
-  return `<ul class="noticies">${llista.map((n) => n.enllac ? targetaPremsa(n) : `<li class="noticia">
+  const fletxa = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  return `<div class="lliscador" data-lliscador>
+  <div class="lliscador__controls" hidden>
+    <button type="button" class="lliscador__boto" data-dir="-1" aria-label="Notícies anteriors">${fletxa('M15 5l-7 7 7 7')}</button>
+    <button type="button" class="lliscador__boto" data-dir="1" aria-label="Notícies següents">${fletxa('M9 5l7 7-7 7')}</button>
+  </div>
+  <ul class="noticies noticies--lliscador" tabindex="0" aria-label="Notícies, de la més recent a la més antiga">${llista.map((n) => n.enllac ? targetaPremsa(n) : `<li class="noticia">
     <a class="noticia__enllac" href="/noticies/${n.slug}">
       <span class="noticia__media">${n.imatge ? `<img src="/assets/img/${n.imatge}.webp" alt="" loading="lazy">` : '<span class="noticia__buida" aria-hidden="true"></span>'}</span>
       <span class="noticia__cos">
         <span class="noticia__meta"><span class="noticia__tipus">${esc(TIPUS_NOTICIA[n.tipus] || 'Notícia')}</span><time datetime="${n.data}">${esc(dataNoticia(n.data))}</time></span>
         <span class="noticia__titol">${esc(n.titol)}</span>
         ${n.resum ? `<span class="noticia__resum">${esc(n.resum)}</span>` : ''}
+        <span class="noticia__cta">Llegeix la notícia <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </span>
     </a>
-  </li>`).join('')}</ul>`;
+  </li>`).join('')}</ul>
+</div>`;
 }
 
 function paginaNoticia(n) {
@@ -271,6 +279,7 @@ function render(fitxer, text = null) {
     '{{js-contacte}}': `<script type="module" src="/assets/js/contacte.js?v=${versio}"></script>`,
     '{{js-carrusel}}': `<script type="module" src="/assets/js/carrusel.js?v=${versio}"></script>`,
     '{{js-acordio}}': `<script type="module" src="/assets/js/acordio.js?v=${versio}"></script>`,
+    '{{js-lliscador}}': `<script type="module" src="/assets/js/lliscador.js?v=${versio}"></script>`,
     '{{js-tallers}}': `<script type="module" src="/assets/js/tallers.js?v=${versio}"></script>`,
   };
   html = html.replace('{{head}}', head);

@@ -86,6 +86,18 @@
         "També hi serà l'Associació Festa Medieval Sant Jordi, que prepara la Festa Medieval 2027 (10 i 11 d'abril): vine a conèixer la seva història i les properes activitats."
       ],
       "cartell": "cartell-una-cadira-mes-nadal"
+    },
+    {
+      "id": "obertura-pessebre-2026",
+      "tipus": "esdeveniment",
+      "titol": "Obertura del Pessebre",
+      "subtitol": "Nadal 2026",
+      "data": "2026-12-09",
+      "hora": null,
+      "lloc": "Seu de l'AVV, c/ Eduard Marquina, 25-27",
+      "descripcio": "Hem obert el pessebre de l'AVV: un gran pessebre il·luminat, amb cel estrellat, muntanyes de suro i tots els detalls. Durant les festes podeu passar per la seu de l'associació a veure'l.",
+      "imatge": "pessebre-2026",
+      "horaText": "Visitable a la seu durant les festes"
     }
   ]
 }
