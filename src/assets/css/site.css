@@ -1576,4 +1576,4 @@ img[src*="reis-mags-2027"] { object-position: 50% 72% !important; }
 .nx-credit a:hover, .nx-credit a:focus-visible { opacity: 1; }
 .nx-credit__part { white-space: nowrap; }
 @media (max-width: 640px) { .nx-credit__sep { display: none; } .nx-credit__part { display: block; } }
-.peu .nx-credit { display: block; margin-top: .6rem; font-size: .8rem; }
+.peu .nx-credit { display: block; margin-top: .6rem; font-size: .8rem; font-style: italic; letter-spacing: .01em; }
