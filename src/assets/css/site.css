@@ -31,7 +31,7 @@
   --granat-clar: #EBDDD6;
   --tinta: #1F2A2E;
   --gris: #555D60;
-  --crema: #F4F0EA;
+  --crema: #F8F5F0;
   --paper: #FFFCF7;
   --filet: #C9C2B8;
   --ocre: #E2A23B;
@@ -73,7 +73,7 @@ main { display: block; }
 main > * { max-width: var(--amplada); margin-inline: auto; padding-inline: var(--marge); }
 
 /* ── Capçalera ── */
-.cap { position: sticky; top: 0; z-index: 20; background: rgba(244, 240, 234, 0.97); border-bottom: 1px solid var(--filet); }
+.cap { position: sticky; top: 0; z-index: 20; background: rgba(248, 245, 240, 0.97); border-bottom: 1px solid var(--filet); }
 .cap__dins { max-width: var(--amplada); margin: 0 auto; padding: 0.9rem var(--marge); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .marca { display: flex; align-items: center; gap: 0.75rem; color: var(--granat); text-decoration: none; }
 .marca:hover { color: var(--granat-fosc); }
@@ -399,9 +399,10 @@ main > .espais { max-width: none; padding-inline: 0; }
 .noticies { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
 /* Notícies en fila lliscant amb fletxes */
 .lliscador { position: relative; }
-.lliscador__controls { display: flex; justify-content: flex-end; gap: 0.6rem; margin: -3.6rem 0 1.2rem; }
+.lliscador { display: flex; flex-direction: column; }
+.lliscador__controls { order: 2; display: flex; justify-content: center; gap: 0.75rem; margin: 0.25rem 0 0; }
 .lliscador__controls[hidden] { display: none; }
-.lliscador__boto { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--tinta); background: var(--paper); color: var(--tinta); cursor: pointer; transition: background 180ms ease-out, color 180ms ease-out, opacity 180ms ease-out, transform 180ms ease-out; }
+.lliscador__boto { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--filet); background: var(--paper); color: var(--tinta); cursor: pointer; transition: background 180ms ease-out, color 180ms ease-out, opacity 180ms ease-out, transform 180ms ease-out; }
 .lliscador__boto:hover:not(:disabled) { background: var(--tinta); color: var(--paper); }
 .lliscador__boto:active:not(:disabled) { transform: scale(0.94); }
 .lliscador__boto:disabled { opacity: 0.3; cursor: default; }
@@ -411,7 +412,10 @@ main > .espais { max-width: none; padding-inline: 0; }
 .noticies--lliscador:focus-visible { outline: 3px solid var(--granat); outline-offset: 4px; border-radius: 18px; }
 .noticies--lliscador { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); }
 .lliscador.al-final .noticies--lliscador, .lliscador:not(:has(.lliscador__controls:not([hidden]))) .noticies--lliscador { -webkit-mask-image: none; mask-image: none; }
-@media (max-width: 640px) { .lliscador__controls { margin-top: 0; } }
+@media (hover: hover) and (pointer: fine) { .noticies--lliscador { cursor: grab; } }
+.noticies--lliscador.arrossegant { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.noticies--lliscador.arrossegant a { pointer-events: none; }
+.noticies--lliscador img { -webkit-user-drag: none; user-select: none; }
 .noticia__enllac { display: flex; flex-direction: column; height: 100%; background: var(--paper); border-radius: 18px; overflow: hidden; color: var(--tinta); text-decoration: none; box-shadow: 0 1px 0 rgba(31, 42, 46, 0.06), 0 10px 30px -12px rgba(122, 59, 46, 0.28); transition: transform 220ms ease-out, box-shadow 220ms ease-out; }
 .noticia__enllac:hover { color: var(--tinta); transform: translateY(-3px); box-shadow: 0 1px 0 rgba(31, 42, 46, 0.06), 0 18px 40px -14px rgba(122, 59, 46, 0.4); }
 .noticia__media { display: block; aspect-ratio: 16 / 9; background: var(--granat-clar); overflow: hidden; }
@@ -514,7 +518,7 @@ main > .espais { max-width: none; padding-inline: 0; }
 .peu li { margin-bottom: 0.4rem; }
 .peu a { color: var(--crema); }
 .peu a:hover { color: var(--paper); }
-.peu .peu__legal { max-width: var(--amplada); margin: 0 auto; padding: 1.25rem var(--marge) 2.5rem; border-top: 1px solid rgba(244, 240, 234, 0.2); font-size: 0.95rem; color: #C9C2B8; }
+.peu .peu__legal { max-width: var(--amplada); margin: 0 auto; padding: 1.25rem var(--marge) 2.5rem; border-top: 1px solid rgba(248, 245, 240, 0.2); font-size: 0.95rem; color: #C9C2B8; }
 @media (min-width: 860px) { .peu__dins { grid-template-columns: 1.2fr 1fr 1fr; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -563,7 +567,7 @@ main > .museu { max-width: none; padding-inline: 0; }
 .museu__f--8 { top: 72%; left: -4%; transform: rotate(-6deg); }
 @media (max-width: 759px) { .museu__f { width: 13rem; opacity: 0.5; } .museu__f--2, .museu__f--4, .museu__f--6, .museu__f--8 { display: none; } }
 .museu__dins { position: relative; max-width: var(--amplada); margin: 0 auto; padding: clamp(4rem, 10vw, 7rem) var(--marge) var(--espai); }
-.museu__rotul { display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.75rem; border: 1px solid rgba(244, 240, 234, 0.5); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crema); }
+.museu__rotul { display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.75rem; border: 1px solid rgba(248, 245, 240, 0.5); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crema); }
 .museu h2, .museu h3 { color: var(--paper); }
 .museu .entradeta { max-width: 40rem; color: var(--crema); }
 .museu a:not([data-amplia]) { color: var(--paper); }
@@ -836,13 +840,13 @@ main > .soci-banda { max-width: none; padding-inline: 0; }
 .doc-fons__fulls picture:last-child { transform: rotate(5deg); }
 .doc-fons__fulls--sol picture:first-child { width: 80%; transform: rotate(6deg) translate(-4%, -2%); opacity: 1; }
 .doc-fons::after { content: ''; position: absolute; z-index: -1; inset: -1px calc(50% - 50vw); pointer-events: none;
-  background: linear-gradient(90deg, var(--crema) 0%, var(--crema) 42%, rgba(244, 240, 234, 0.72) 62%, rgba(244, 240, 234, 0.45) 100%),
+  background: linear-gradient(90deg, var(--crema) 0%, var(--crema) 42%, rgba(248, 245, 240, 0.72) 62%, rgba(248, 245, 240, 0.45) 100%),
               linear-gradient(180deg, var(--crema) 0%, transparent 18%, transparent 72%, var(--crema) 100%); }
 .doc-fons { clip-path: inset(0 -100vmax); }
 .doc-fons .document, .doc-fons .caixa { position: relative; background: rgba(255, 252, 247, 0.92); box-shadow: 0 20px 45px -28px rgba(31, 42, 46, 0.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 @media (max-width: 759px) {
   .doc-fons__fulls { right: 0; width: 70%; opacity: 0.55; }
-  .doc-fons::after { background: linear-gradient(180deg, var(--crema) 0%, rgba(244, 240, 234, 0.6) 40%, rgba(244, 240, 234, 0.75) 100%); }
+  .doc-fons::after { background: linear-gradient(180deg, var(--crema) 0%, rgba(248, 245, 240, 0.6) 40%, rgba(248, 245, 240, 0.75) 100%); }
   .doc-fons { overflow: clip; clip-path: none; }
   .doc-fons::after { inset: 0; }
 }
@@ -980,7 +984,7 @@ main > .soci-banda { max-width: none; padding-inline: 0; }
 
 /* ── Inici: el mapa del barri de fons, amb vel; a sobre, els logos i la composició ── */
 .heroi__mapa { position: absolute; z-index: -3; inset: 0 calc(50% - 50vw); background: var(--crema) url(/assets/img/mapa-canyado.jpg) center 40% / cover no-repeat; opacity: 0.5; filter: blur(0.6px); }
-.heroi__mapa::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 60% at 50% 45%, rgba(244, 240, 234, 0.92) 0%, rgba(244, 240, 234, 0.55) 55%, rgba(244, 240, 234, 0.2) 100%), linear-gradient(180deg, transparent 75%, var(--crema) 100%); }
+.heroi__mapa::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 60% at 50% 45%, rgba(248, 245, 240, 0.92) 0%, rgba(248, 245, 240, 0.55) 55%, rgba(248, 245, 240, 0.2) 100%), linear-gradient(180deg, transparent 75%, var(--crema) 100%); }
 .heroi__marca { z-index: -2; }
 .heroi__credit { position: absolute; z-index: 1; right: 0; bottom: 0.75rem; margin: 0; font-size: 0.7rem; color: var(--gris); opacity: 0.8; }
 @media (max-width: 959px) { .heroi__mapa { inset: 0; background-position: 38% 40%; } .heroi__credit { right: var(--marge); } }
@@ -998,7 +1002,7 @@ main > .soci-banda { max-width: none; padding-inline: 0; }
 /* ── Inici: la masia antiga de fons, amb vel ── */
 .heroi__mapa, .heroi__credit { display: none; }
 .heroi__antic { position: absolute; z-index: -3; inset: 0 calc(50% - 50vw); background: var(--crema) url(/assets/img/masia-antiga.jpg) center 30% / cover no-repeat; filter: sepia(0.25) blur(1.5px); opacity: 0.55; }
-.heroi__antic::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 38%, rgba(244, 240, 234, 0.93) 0%, rgba(244, 240, 234, 0.72) 50%, rgba(244, 240, 234, 0.35) 100%), linear-gradient(180deg, rgba(244, 240, 234, 0.4) 0%, transparent 30%, transparent 70%, var(--crema) 100%); }
+.heroi__antic::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 38%, rgba(248, 245, 240, 0.93) 0%, rgba(248, 245, 240, 0.72) 50%, rgba(248, 245, 240, 0.35) 100%), linear-gradient(180deg, rgba(248, 245, 240, 0.4) 0%, transparent 30%, transparent 70%, var(--crema) 100%); }
 @media (max-width: 959px) { .heroi__antic { inset: 0; background-position: 55% 20%; } }
 
 /* ── Crides en píndola, mig translúcides ── */
@@ -1084,7 +1088,7 @@ main > .cinta-logos { max-width: none; padding-inline: 0; }
 
 /* ── Hero: la masia antiga es veu més ── */
 .heroi__antic { opacity: 0.85; filter: sepia(0.15); background-position: center 35%; }
-.heroi__antic::after { background: radial-gradient(ellipse 48% 50% at 50% 34%, rgba(244, 240, 234, 0.9) 0%, rgba(244, 240, 234, 0.6) 55%, rgba(244, 240, 234, 0.12) 100%), linear-gradient(180deg, transparent 0%, transparent 72%, var(--crema) 100%); }
+.heroi__antic::after { background: radial-gradient(ellipse 48% 50% at 50% 34%, rgba(248, 245, 240, 0.9) 0%, rgba(248, 245, 240, 0.6) 55%, rgba(248, 245, 240, 0.12) 100%), linear-gradient(180deg, transparent 0%, transparent 72%, var(--crema) 100%); }
 
 /* ── Pila: en passar-hi per sobre, la principal va al fons i les tres es posen davant ── */
 @media (hover: hover) and (min-width: 960px) {
@@ -1113,7 +1117,7 @@ main > .cinta-logos { max-width: none; padding-inline: 0; }
 /* ── Ajustos Inici (6/11) ── */
 .cinta-logos { display: none; }
 .heroi__antic { background-image: url(/assets/img/masia-antiga-pano.jpg); background-position: center 40%; opacity: 0.9; filter: none; }
-.heroi__antic::after { background: radial-gradient(ellipse 42% 46% at 50% 32%, rgba(244, 240, 234, 0.88) 0%, rgba(244, 240, 234, 0.55) 60%, rgba(244, 240, 234, 0.1) 100%), linear-gradient(180deg, transparent 0%, transparent 74%, var(--crema) 100%); }
+.heroi__antic::after { background: radial-gradient(ellipse 42% 46% at 50% 32%, rgba(248, 245, 240, 0.88) 0%, rgba(248, 245, 240, 0.55) 60%, rgba(248, 245, 240, 0.1) 100%), linear-gradient(180deg, transparent 0%, transparent 74%, var(--crema) 100%); }
 @media (max-width: 959px) { .heroi__antic { background-image: url(/assets/img/masia-antiga.jpg); background-position: center 25%; } }
 /* foto central i les tres de darrere, més grans */
 @media (min-width: 960px) {
@@ -1170,13 +1174,12 @@ main > .cinta-logos { max-width: none; padding-inline: 0; }
 }
 
 /* Entitats: només logos */
-.logos-entitats { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem 3rem; }
-.logos-entitats li { flex: 0 1 auto; }
-.logos-entitats img { display: block; width: auto; height: clamp(3.5rem, 7vw, 5.5rem); max-width: 15rem; object-fit: contain; mix-blend-mode: multiply; filter: saturate(0.95); transition: transform 250ms; }
-.logos-entitats li:nth-child(1) img { height: clamp(2.6rem, 4.5vw, 3.6rem); }
-.logos-entitats li:nth-child(3) img { height: clamp(4.5rem, 8vw, 6.5rem); }
+.logos-entitats { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; justify-items: center; gap: 2.5rem 2rem; max-width: 56rem; margin-inline: auto; }
+.logos-entitats img { display: block; width: auto; height: clamp(3.5rem, 7vw, 5.5rem); max-width: 100%; object-fit: contain; mix-blend-mode: multiply; filter: saturate(0.95); transition: transform 250ms; }
+.logos-entitats li:nth-child(1) img { height: clamp(2.4rem, 4.2vw, 3.4rem); }
+.logos-entitats li:nth-child(5) img { height: clamp(4.5rem, 8vw, 6.5rem); }
 .logos-entitats a:hover img { transform: scale(1.04); }
-@media (max-width: 640px) { .logos-entitats { justify-content: center; } }
+@media (max-width: 640px) { .logos-entitats { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.25rem; } }
 
 /* Peu: vista aèria i plànol de carrers del barri */
 .peu__mapa { opacity: 1; mix-blend-mode: normal; filter: none; background: none; }
@@ -1215,8 +1218,8 @@ main > .veinat-fons { max-width: none; padding-inline: 0; }
 .veinat-fons { position: relative; isolation: isolate; overflow: hidden; padding-top: var(--espai); }
 .veinat-fons > .bloc { position: relative; max-width: var(--amplada); margin-inline: auto; padding-inline: var(--marge); }
 .veinat-fons__img { position: absolute; inset: 0; z-index: -1; background: url(/assets/img/participa-veinat-h.jpg) center 55% / cover no-repeat; opacity: 0.22; filter: saturate(0.75) blur(1px); }
-.veinat-fons__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--crema) 0%, rgba(244, 240, 234, 0.85) 38%, rgba(244, 240, 234, 0.35) 75%, rgba(244, 240, 234, 0.2) 100%), linear-gradient(180deg, var(--crema) 0%, transparent 22%, transparent 78%, var(--crema) 100%); }
-@media (max-width: 759px) { .veinat-fons__img { background-image: url(/assets/img/participa-veinat-h-900.jpg); opacity: 0.18; } .veinat-fons__img::after { background: linear-gradient(180deg, var(--crema) 0%, rgba(244, 240, 234, 0.7) 20%, rgba(244, 240, 234, 0.7) 80%, var(--crema) 100%); } }
+.veinat-fons__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--crema) 0%, rgba(248, 245, 240, 0.85) 38%, rgba(248, 245, 240, 0.35) 75%, rgba(248, 245, 240, 0.2) 100%), linear-gradient(180deg, var(--crema) 0%, transparent 22%, transparent 78%, var(--crema) 100%); }
+@media (max-width: 759px) { .veinat-fons__img { background-image: url(/assets/img/participa-veinat-h-900.jpg); opacity: 0.18; } .veinat-fons__img::after { background: linear-gradient(180deg, var(--crema) 0%, rgba(248, 245, 240, 0.7) 20%, rgba(248, 245, 240, 0.7) 80%, var(--crema) 100%); } }
 
 /* ── Fes-te soci: foto real amb vel clar i targeta integrada ── */
 .soci-banda__foto img { object-position: 60% 22% !important; }
@@ -1269,10 +1272,10 @@ main > .veinat-fons { max-width: none; padding-inline: 0; }
 .contacte-panell h2 { color: var(--paper); margin: 0 0 0.75rem; }
 .contacte-panell__intro { margin: 0 0 1.5rem; color: var(--crema); }
 .contacte-panell__dades { margin: 0; display: grid; gap: 0.9rem; }
-.contacte-panell__dades dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 240, 234, 0.7); }
+.contacte-panell__dades dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(248, 245, 240, 0.7); }
 .contacte-panell__dades dd { margin: 0.1rem 0 0; color: var(--paper); }
 .contacte-panell a { color: var(--paper); text-decoration-color: var(--ocre); }
-.contacte-panell__avis { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(244, 240, 234, 0.25); font-size: 0.9rem; color: rgba(244, 240, 234, 0.85); }
+.contacte-panell__avis { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(248, 245, 240, 0.25); font-size: 0.9rem; color: rgba(248, 245, 240, 0.85); }
 .formulari-bloc .formulari { border-top: 0; border-radius: 0 0 36px 36px; box-shadow: 0 30px 60px -30px rgba(31, 42, 46, 0.35); padding: clamp(1.75rem, 4vw, 2.75rem); }
 @media (min-width: 960px) {
   .contacte-panell { border-radius: 40px 0 0 40px; }
@@ -1312,7 +1315,7 @@ main > .balcons { max-width: none; padding-inline: 0; }
 .balcons { position: relative; isolation: isolate; overflow: hidden; padding-top: var(--espai); }
 .balcons > .bloc { max-width: var(--amplada); margin-inline: auto; padding-inline: var(--marge); }
 .balcons__fons { position: absolute; inset: 0; z-index: -1; background: url(/assets/img/contacte-balcons.jpg) center 35% / cover no-repeat; }
-.balcons__fons::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--crema) 0%, rgba(244, 240, 234, 0.15) 14%, rgba(244, 240, 234, 0.1) 85%, var(--crema) 100%); }
+.balcons__fons::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--crema) 0%, rgba(248, 245, 240, 0.15) 14%, rgba(248, 245, 240, 0.1) 85%, var(--crema) 100%); }
 @media (max-width: 759px) { .balcons__fons { background-image: url(/assets/img/contacte-balcons-900.jpg); background-position: 30% 30%; } }
 .balcons .contacte-panell { background: linear-gradient(140deg, rgba(122, 59, 46, 0.72) 0%, rgba(94, 44, 34, 0.62) 100%); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); border: 1px solid rgba(255, 255, 255, 0.25); border-right: 0; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
 .balcons .formulari-bloc .formulari { background: rgba(255, 252, 247, 0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
