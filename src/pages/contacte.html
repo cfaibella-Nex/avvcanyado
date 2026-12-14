@@ -48,14 +48,18 @@
       </dl>
       <p class="contacte-panell__avis">El local té escales d'accés: és difícil per a persones amb mobilitat reduïda.</p>
     </aside>
-    <form class="formulari" action="/api/contacte" method="post" data-contacte novalidate>
+    <form class="formulari" action="https://api.web3forms.com/submit" method="post" data-contacte novalidate>
+      <input type="hidden" name="access_key" value="{{web3forms-key}}">
+      <input type="hidden" name="subject" value="[Web] Missatge des de avcanyado.org">
+      <input type="hidden" name="from_name" value="Web AVV Canyadó">
+      <input type="hidden" name="redirect" value="https://www.avcanyado.org/enviat">
       <div class="camp">
         <label for="f-nom">Nom</label>
-        <input id="f-nom" name="nom" type="text" autocomplete="name" maxlength="100" required>
+        <input id="f-nom" name="name" type="text" autocomplete="name" maxlength="100" required>
       </div>
       <div class="camp">
         <label for="f-correu">Correu electrònic</label>
-        <input id="f-correu" name="correu" type="email" autocomplete="email" maxlength="200" required>
+        <input id="f-correu" name="email" type="email" autocomplete="email" maxlength="200" required>
       </div>
       <div class="camp camp--ample">
         <label for="f-tema">Tema</label>
@@ -70,16 +74,15 @@
       </div>
       <div class="camp camp--ample">
         <label for="f-missatge">Missatge</label>
-        <textarea id="f-missatge" name="missatge" rows="4" minlength="10" maxlength="4000" required></textarea>
+        <textarea id="f-missatge" name="message" rows="4" minlength="10" maxlength="4000" required></textarea>
       </div>
       <div class="camp camp--parany" aria-hidden="true">
-        <label for="f-web">No omplis aquest camp</label>
-        <input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off">
+        <label for="f-web">No marquis aquesta casella</label>
+        <input id="f-web" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
       </div>
-      <input type="hidden" name="t" value="">
       <div class="camp--ample formulari__final">
         <div class="camp--check">
-          <input id="f-consentiment" name="consentiment" type="checkbox" value="si" required>
+          <input id="f-consentiment" name="consentiment" type="checkbox" value="Ha acceptat la política de privacitat" required>
           <label for="f-consentiment">Accepto la <a href="/privacitat">política de privacitat</a>.</label>
         </div>
         <button class="boto" type="submit">Envia el missatge</button>

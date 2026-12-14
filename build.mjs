@@ -20,6 +20,7 @@ const activitats = JSON.parse(llegeix('data/activitats.json'));
 const tallers = JSON.parse(llegeix('data/tallers.json'));
 const espais = JSON.parse(llegeix('data/espais.json'));
 const publicacions = JSON.parse(llegeix('data/publicacions.json'));
+const WEB3FORMS_KEY = '0b52e0b1-1921-4731-8d3a-b38aae56d7cc'; // Web3Forms · formulari «AVV Canyadó» → avvcanyado@gmail.com (clau pública)
 const noticies = JSON.parse(llegeix('data/noticies.json'));
 const llistaNoticies = noticies.noticies.filter((n) => !n.esborrany).sort((a, b) => b.data.localeCompare(a.data));
 const hoy = avui();
@@ -276,6 +277,8 @@ function render(fitxer, text = null) {
     '{{propers:una-cadira-mes}}': propersUna,
     '{{dades-activitats}}': `<script type="application/json" id="dades-activitats">${JSON.stringify({ activitats: activitats.activitats }).replace(/</g, '\\u003c')}</script>\n<script type="module" src="/assets/js/agenda.js?v=${versio}"></script>`,
     '{{js-menu}}': `<script type="module" src="/assets/js/menu.js?v=${versio}"></script>\n<script type="module" src="/assets/js/amplia.js?v=${versio}"></script>`,
+    // Clau pública de Web3Forms (formulari de contacte). Es pot sobreescriure amb la variable WEB3FORMS_KEY.
+    '{{web3forms-key}}': esc(process.env.WEB3FORMS_KEY || WEB3FORMS_KEY),
     '{{js-contacte}}': `<script type="module" src="/assets/js/contacte.js?v=${versio}"></script>`,
     '{{js-carrusel}}': `<script type="module" src="/assets/js/carrusel.js?v=${versio}"></script>`,
     '{{js-acordio}}': `<script type="module" src="/assets/js/acordio.js?v=${versio}"></script>`,
